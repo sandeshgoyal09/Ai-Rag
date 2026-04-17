@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MasterRAG — Intelligent document analysis with multimodal RAG"
+    />
+    <title>MasterRAG — Login</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="animated-bg"></div>
+
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <h1>⚡ MasterRAG</h1>
+          <p>Intelligent Document Analysis</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button
+            class="auth-tab active"
+            id="loginTab"
+            onclick="switchTab('login')"
+          >
+            Sign In
+          </button>
+          <button
+            class="auth-tab"
+            id="registerTab"
+            onclick="switchTab('register')"
+          >
+            Register
+          </button>
+        </div>
+
+        <!-- Alert -->
+        <div class="alert" id="authAlert"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input
+              type="email"
+              class="form-input"
+              id="loginEmail"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              class="form-input"
+              id="loginPassword"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginBtn">
+            Sign In
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form
+          id="registerForm"
+          style="display: none"
+          onsubmit="handleRegister(event)"
+        >
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input
+              type="text"
+              class="form-input"
+              id="regName"
+              placeholder="John Doe"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input
+              type="email"
+              class="form-input"
+              id="regEmail"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input
+              type="password"
+              class="form-input"
+              id="regPassword"
+              placeholder="Create a password"
+              required
+              minlength="6"
+            />
+          </div>
+          <div class="form-group">
+            <label for="regConfirm">Confirm Password</label>
+            <input
+              type="password"
+              class="form-input"
+              id="regConfirm"
+              placeholder="Confirm your password"
+              required
+              minlength="6"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" id="registerBtn">
+            Create Account
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="/static/js/auth.js"></script>
+  </body>
+</html>

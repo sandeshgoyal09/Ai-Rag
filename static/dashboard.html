@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MasterRAG Dashboard — Query documents, view history, and analyze results"
+    />
+    <title>MasterRAG — Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="animated-bg"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="dashboard">
+      <!-- ═══ Sidebar ═══ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-logo">⚡ MasterRAG</span>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Upload Document</div>
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📄</div>
+            <div class="upload-text">Drop PDF here or <span>browse</span></div>
+            <input
+              type="file"
+              id="fileInput"
+              accept=".pdf"
+              style="display: none"
+            />
+            <div class="upload-progress" id="uploadProgress">
+              <div class="upload-progress-bar" id="uploadProgressBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Documents List -->
+        <div
+          class="sidebar-section"
+          style="
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding-bottom: 0;
+          "
+        >
+          <div class="sidebar-section-title">Your Documents</div>
+          <div class="doc-list" id="docList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- History Section -->
+        <div
+          class="sidebar-section"
+          style="
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding-bottom: 0;
+          "
+        >
+          <div class="sidebar-section-title">Recent Queries</div>
+          <div class="history-list" id="historyList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- User Footer -->
+        <div class="sidebar-footer">
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-details">
+              <div class="user-name" id="userName">User</div>
+              <div class="user-email" id="userEmail">user@email.com</div>
+            </div>
+          </div>
+          <button class="btn btn-logout" onclick="logout()">🚪 Sign Out</button>
+        </div>
+      </aside>
+
+      <!-- ═══ Main Content ═══ -->
+      <main class="main-content">
+        <!-- Top Bar -->
+        <div class="topbar">
+          <button
+            class="btn btn-icon"
+            id="menuBtn"
+            onclick="toggleSidebar()"
+            style="display: none"
+          >
+            ☰
+          </button>
+          <span class="topbar-title">Chat</span>
+          <span class="topbar-badge">AI-Powered</span>
+          <div class="topbar-right">
+            <div class="toggle-wrapper">
+              <span>Fact Check</span>
+              <label class="toggle">
+                <input type="checkbox" id="factCheckToggle" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-area" id="chatArea">
+          <div class="chat-empty" id="chatEmpty">
+            <div class="chat-empty-icon">🧠</div>
+            <h2>Ask anything about your documents</h2>
+            <p>
+              Upload a PDF and query it using natural language. Supports tables,
+              images, formulas, and text extraction.
+            </p>
+            <div class="feature-chips">
+              <div class="feature-chip">📊 Tables</div>
+              <div class="feature-chip">🖼️ Images</div>
+              <div class="feature-chip">📝 Documents</div>
+              <div class="feature-chip">📐 Formulas</div>
+              <div class="feature-chip">✅ Fact Check</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-wrapper">
+          <div class="chat-input-container">
+            <textarea
+              class="chat-input"
+              id="chatInput"
+              placeholder="Ask a question about your documents..."
+              rows="1"
+              onkeydown="handleKeyDown(event)"
+              oninput="autoResize(this)"
+            ></textarea>
+            <button class="btn btn-send" id="sendBtn" onclick="sendQuery()">
+              ➤
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+  </body>
+</html>
